@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лисий читательский дневник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@300;400;600;700&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero__badge">Лисий дневник читателя</div>
+      <h1>Один отзыв — одна книга</h1>
+      <p>Введите название книги, а мы подтянем обложку и сведения из интернета. Данные не сохраняются: это чистый черновик для экспорта.</p>
+    </header>
+
+    <section class="panel">
+      <div class="panel__header">
+        <h2>Название книги</h2>
+        <div class="fox-row" aria-hidden="true">
+          <span class="fox">◆</span><span class="fox">◆</span><span class="fox">◆</span>
+        </div>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          <span>Название или часть названия</span>
+          <input id="bookTitle" type="text" placeholder="Над пропастью во ржи" />
+        </label>
+        <label class="field">
+          <span>Автор (опционально)</span>
+          <input id="bookAuthor" type="text" placeholder="Дж. Д. Сэлинджер" />
+        </label>
+        <label class="field">
+          <span>Издательство</span>
+          <input id="bookPublisher" type="text" placeholder="AST" />
+        </label>
+        <label class="field">
+          <span>Год выпуска</span>
+          <input id="bookYear" type="text" placeholder="1951" />
+        </label>
+        <label class="field">
+          <span>Количество страниц</span>
+          <input id="bookPages" type="text" placeholder="240" />
+        </label>
+        <label class="field">
+          <span>Обложка (URL)</span>
+          <input id="bookCoverUrl" type="url" placeholder="https://.../cover.jpg" />
+        </label>
+        <button id="applyBook" class="btn primary" type="button">Применить</button>
+      </div>
+      <p class="hint">Никаких ссылок и маркетплейсов. Данные берём из полей выше.</p>
+    </section>
+
+    <main class="workspace">
+      <section class="preview">
+        <div class="panel__header">
+          <h2>Карточка книги</h2>
+          <span class="pill">Без сохранения</span>
+        </div>
+        <div class="details__header">
+          <div class="cover" id="detailCover">Обложка</div>
+          <div>
+            <h3 id="detailTitle">Название книги</h3>
+            <p id="detailAuthor" class="muted">Автор</p>
+            <p class="meta"><strong>Издательство:</strong> <span id="detailPublisher">—</span></p>
+            <p class="meta"><strong>Год выпуска:</strong> <span id="detailYear">—</span></p>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Оценка</h4>
+          <div id="rating" class="rating"></div>
+        </div>
+        <div class="card">
+          <h4>Пять слов о книге</h4>
+          <div class="five-words">
+            <input class="five-word" data-word="1" type="text" placeholder="1" />
+            <input class="five-word" data-word="2" type="text" placeholder="2" />
+            <input class="five-word" data-word="3" type="text" placeholder="3" />
+            <input class="five-word" data-word="4" type="text" placeholder="4" />
+            <input class="five-word" data-word="5" type="text" placeholder="5" />
+          </div>
+        </div>
+      </section>
+
+      <section class="review">
+        <div class="panel__header">
+          <h2>Отзыв</h2>
+          <span class="pill">Экспорт в один клик</span>
+        </div>
+        <div class="card">
+          <div class="format-toolbar">
+            <button id="formatBold" class="btn ghost" type="button">Жирный</button>
+            <button id="formatItalic" class="btn ghost" type="button">Курсив</button>
+          </div>
+          <textarea id="reviewText" rows="12" placeholder="Ваши впечатления..."></textarea>
+          <div class="export-row">
+            <button id="exportPdf" class="btn secondary" type="button">Экспорт PDF</button>
+            <button id="exportPngV" class="btn ghost" type="button">PNG вертикальный</button>
+            <button id="exportPngH" class="btn ghost" type="button">PNG горизонтальный</button>
+          </div>
+          <p class="hint">Форматирование: пустая строка — новый абзац, **жирный**, *курсив*. Экспорт без указания источников.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="printArea" class="print-area"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</body>
+</html>
